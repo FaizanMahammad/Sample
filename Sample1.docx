@@ -1,0 +1,305 @@
+Prime, List Of Prime, Fibonacci, Recursion Fibonacci, Factorial Using Recursion, Sum of digits, Reversing a number, Palindrome, Armstrong, String Reverse
+
+*****************************************************************************************************************************************************************
+Prime or Not:
+using System;
+
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+        //--------------1St---------------------------------------------------------------------------------
+            string s= Console.ReadLine();
+            int n = int.Parse(s);
+            bool f= false;
+            if (n < 2) 
+            {
+                Console.WriteLine("Not Prime");
+            }
+            else if (n % 2 == 0)
+            {
+                if (n == 2)
+                Console.WriteLine("Prime");
+                else
+                Console.WriteLine("Not Prime");
+            } 
+            else 
+            {
+                long limit = (long)Math.Sqrt(n);
+                for (long d = 3; d <= limit; d += 2)
+                {
+                    if (n % d == 0) 
+                    {
+                        f = true;
+                    }
+                } 
+                if (f)
+                {
+                    Console.WriteLine("Not Prime");
+                }
+                else
+                    Console.WriteLine("Prime");
+            }
+//---------------2Nd-----------------------------------------------------------------------------------
+             if (IsPrime(n))
+            {
+                Console.WriteLine("Prime");
+            }
+            else
+            {
+                Console.WriteLine("Not Prime");
+            }
+        }
+        public static bool IsPrime(long n)
+        {
+            if (n < 2) return false;
+            if (n % 2 == 0) return n == 2;
+            long limit = (long)Math.Sqrt(n);
+            for (long d = 3; d <= limit; d += 2)
+                if (n % d == 0) return false;
+            return true;
+        }
+    }
+}
+***********************************************************************************************************************************************************************
+Prime Number upto a range
+
+using System;
+using System.Collections.Generic;
+
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+            string s= Console.ReadLine();
+            int n = int.Parse(s);
+            var list = new List<int>();
+            if (n < 2)
+            {
+                Console.WriteLine("Enter a digit greater than 1");
+            }
+            else
+            {
+                for (int i=2; i<=n; i += 1)
+                {
+                    if (i % 2 == 0)
+                    {
+                        if (i == 2)
+                        list.Add(i);
+                        else
+                        continue;
+                    }
+                    else if (i <= 8)
+                    {
+                        list.Add(i);
+                    }     
+                    else 
+                    {
+                        long limit = (long)Math.Sqrt(i);
+                        for (long d = 3; d <= limit; d += 2)
+                        {
+                            if (i % d == 0) 
+                            {
+                                continue;
+                            }
+                            else
+                            {
+                                list.Add(i);
+                            }
+                        }          
+                    }
+                }
+            }
+
+            foreach (var j in list)
+            {
+                Console.Write(j + ", ");
+            }
+        }
+    }
+}
+****************************************************************************************************************************************************************
+Fibonacci Series:
+
+using System;
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+            Console.WriteLine("Enter no.of terms:");
+            if (!int.TryParse(Console.ReadLine(), out int n) || n < 0)
+            {
+                Console.WriteLine("Enter valid number");
+                return;
+            }
+            Console.WriteLine("Fibonacci Series:");
+            int first=0, Second=1;
+            for (int i=1; i<= n; i++)
+            {
+                Console.Write(first + " ");
+                
+                int next = first + Second;
+                first = Second;
+                Second = next;
+            }
+        }
+    }
+}
+
+**************************************************************************************************************************************************************
+Fibonacci Series Using Recursion:
+
+using System;
+
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+           Console.WriteLine("Enter the no.of terms of Fibonacci Series:");
+            int n = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Fibonacci Series:");
+            for (int i=0; i < n ; i++)
+            {
+                Console.WriteLine(Fibonacci(i) + " ");
+            }
+        }
+        static int Fibonacci(int n)
+        {
+            if (n <= 1)
+            {
+                return n; //F(0)=0, F(1)=1
+            }
+            return Fibonacci(n - 1) + Fibonacci(n - 2);
+        }
+    }
+}
+
+**************************************************************************************************************************************************************
+
+Factorial Using Recusion:
+
+using System;
+
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+           Console.WriteLine("Enter a number:");
+            int n = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("The factorial of {0} is:",n);
+            Console.WriteLine(Factorial(n));
+        }
+        static int Factorial(int n)
+        {
+            if (n == 0)
+            {
+                return 1; 
+            }
+            return n * Factorial(n - 1);
+        }
+    }
+}
+
+
+***************************************************************************************************************************************************************
+Sum of digits, Reversing a number, Palindrome, Armstrong:
+
+using System;
+
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+           Console.WriteLine("Enter a three digit number(for Armstrong):");
+           int n = int.Parse(Console.ReadLine());
+            //----Sum------------------------------------------------
+            int temp = n;
+            int Sum = 0;
+            while (temp > 0)
+            {
+                Sum = Sum + (temp%10);
+                temp = temp/10;
+            }
+            Console.WriteLine("Sum = " + Sum);
+            //---Reversing--------------------------------------------
+            int temp1 = n;
+            int Rev = 0;
+            while (temp1 > 0)
+            {
+                Rev = (Rev*10) + (temp1%10);
+                temp1 = temp1/10;
+            }
+            Console.WriteLine("Reverse = " + Rev);
+            //----Palindorme-----------(Reversing is included here)-----
+            if (n == Rev)
+            {
+                Console.WriteLine("Palindrome");
+            }
+            else Console.WriteLine("Not a Palindrome");
+            //------Armstrong----------------------------------------
+            int temp2=n;
+            double Arm = 0;
+            while (temp2 > 0)
+            {
+                Arm = Arm + Math.Pow((temp2%10),3);
+                temp2 = temp2/10;
+            }
+            if ( n == Arm)
+            {
+                Console.WriteLine($"{Arm} is an Armstrong Number");
+            }
+            else  Console.WriteLine($"{n} is not an Armstrong Number, the cubic value is {Arm}");
+        }
+    }
+} 
+
+
+*******************************************************************************************************************************************************************
+String Reverse:
+
+using System;
+using System.Linq;
+
+namespace MyCompiler
+{
+    class Program
+    {
+        public static void Main(string[] args) 
+        {
+            Console.WriteLine("Enter a string:");
+            string S = Console.ReadLine();
+
+            //------1st Approach------
+            string input = S;
+            string reversed = new string(input.Reverse().ToArray()); //Linq
+            Console.WriteLine("Reversed String: " + reversed);
+            
+            //------2nd Approach------------
+            Console.WriteLine("Reversed String: " + ReversedString(S));
+        }
+        static string ReversedString(string s)
+        {
+            char[] c = s.ToCharArray();
+            Array.Reverse(c);
+            return new string(c);
+        }
+    }
+}
+
+
+
+
