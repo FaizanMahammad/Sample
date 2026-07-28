@@ -299,6 +299,65 @@ namespace MyCompiler
         }
     }
 }
+-------------------------------------------------------------------------------------------------
+using System;
+
+namespace MyCompiler 
+{
+    class Program 
+    {
+        
+        public static void Main(string[] args)
+        {
+            Console.WriteLine("Enter a string:");
+            string S = Console.ReadLine();
+            Console.WriteLine(ReverseString(S));
+            Console.WriteLine(ReverseCharString(S));
+            Console.WriteLine(ReversedTwoPointer(S));
+        }
+        // 1st Approach
+        public static string ReverseString(string S)
+        {
+            string R = "";
+            // int n = S.Length;
+            // Console.WriteLine(n);
+            for (int i = S.Length - 1; i >= 0; i--)
+            {
+                R += S[i];
+            }
+            return(R);
+        }
+        //2nd Approach: Since strings are immutable in C#, repeated concatenation creates new strings each time.
+        public static string ReverseCharString(string S)
+        {
+            char[] reversedChar = new char[S.Length];
+            for(int i = 0; i < S.Length; i++)
+            {
+                reversedChar[i] = S[S.Length - 1 - i];
+            }
+            return new string(reversedChar);
+        }
+        //3rd Interview-style (two-pointer swap)
+        public static string ReversedTwoPointer(string S)
+        {
+            char[] charArray = S.ToCharArray();
+            int left = 0;
+            int right = S.Length - 1;
+            while (left < right)
+            {
+                char temp = charArray[left];
+                charArray[left] = charArray[right];
+                charArray[right] = temp;
+
+                left ++;
+                right --;
+            }
+            return new string(charArray);            
+        }
+    }
+}
+*******************************************************************************************************************************************************************
+
 
 
 
